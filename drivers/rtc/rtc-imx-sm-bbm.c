@@ -20,11 +20,12 @@ struct scmi_imx_bbm {
 static int scmi_imx_bbm_read_time(struct device *dev, struct rtc_time *tm)
 {
 	struct scmi_imx_bbm *bbnsm = dev_get_drvdata(dev);
+	struct rtc_device *rtc_dev = bbnsm->rtc_dev;
 	struct scmi_protocol_handle *ph = bbnsm->ph;
 	u64 val;
 	int ret;
 
-	ret = bbnsm->ops->rtc_time_get(ph, 0, &val);
+	ret = bbnsm->ops->rtc_time_get(ph, rtc_dev->id, &val);
 	if (ret)
 		return ret;
 
@@ -36,22 +37,24 @@ static int scmi_imx_bbm_read_time(struct device *dev, struct rtc_time *tm)
 static int scmi_imx_bbm_set_time(struct device *dev, struct rtc_time *tm)
 {
 	struct scmi_imx_bbm *bbnsm = dev_get_drvdata(dev);
+	struct rtc_device *rtc_dev = bbnsm->rtc_dev;
 	struct scmi_protocol_handle *ph = bbnsm->ph;
 	u64 val;
 
 	val = rtc_tm_to_time64(tm);
 
-	return bbnsm->ops->rtc_time_set(ph, 0, val);
+	return bbnsm->ops->rtc_time_set(ph, rtc_dev->id, val);
 }
 
 static int scmi_imx_bbm_alarm_irq_enable(struct device *dev, unsigned int enable)
 {
 	struct scmi_imx_bbm *bbnsm = dev_get_drvdata(dev);
+	struct rtc_device *rtc_dev = bbnsm->rtc_dev;
 	struct scmi_protocol_handle *ph = bbnsm->ph;
 
 	/* scmi_imx_bbm_set_alarm enables the irq, just handle disable here */
 	if (!enable)
-		return bbnsm->ops->rtc_alarm_set(ph, 0, false, 0);
+		return bbnsm->ops->rtc_alarm_set(ph, rtc_dev->id, false, 0);
 
 	return 0;
 }
@@ -59,13 +62,14 @@ static int scmi_imx_bbm_alarm_irq_enable(struct device *dev, unsigned int enable
 static int scmi_imx_bbm_set_alarm(struct device *dev, struct rtc_wkalrm *alrm)
 {
 	struct scmi_imx_bbm *bbnsm = dev_get_drvdata(dev);
+	struct rtc_device *rtc_dev = bbnsm->rtc_dev;
 	struct scmi_protocol_handle *ph = bbnsm->ph;
 	struct rtc_time *alrm_tm = &alrm->time;
 	u64 val;
 
 	val = rtc_tm_to_time64(alrm_tm);
 
-	return bbnsm->ops->rtc_alarm_set(ph, 0, true, val);
+	return bbnsm->ops->rtc_alarm_set(ph, rtc_dev->id, true, val);
 }
 
 static const struct rtc_class_ops smci_imx_bbm_rtc_ops = {
@@ -98,6 +102,11 @@ static int scmi_imx_bbm_rtc_init(struct scmi_device *sdev)
 	bbnsm->rtc_dev = devm_rtc_allocate_device(dev);
 	if (IS_ERR(bbnsm->rtc_dev))
 		return PTR_ERR(bbnsm->rtc_dev);
+
+	if (bbnsm->rtc_dev->id != 0 && bbnsm->rtc_dev->id != 1) {
+		dev_warn(dev, "rtc0/rtc1 alias required!\n");
+		return -EINVAL;
+	}
 
 	bbnsm->rtc_dev->ops = &smci_imx_bbm_rtc_ops;
 	bbnsm->rtc_dev->range_max = U32_MAX;
