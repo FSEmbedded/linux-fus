@@ -61,7 +61,8 @@ fs_disp_pwm: &tpm3 {};
 		serial1 = &fs_uart_b;
 		serial2 = &fs_uart_c;
 		serial3 = &fs_uart_d;
-		rtc1 = &rtc85263;
+		rtc0 = &rtc85263;
+		rtc1 = &scmi_bbm;
 	};
 
 	chosen {
