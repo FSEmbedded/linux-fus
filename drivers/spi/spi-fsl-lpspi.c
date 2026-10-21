@@ -331,6 +331,7 @@ static int fsl_lpspi_set_bitrate(struct fsl_lpspi_data *fsl_lpspi)
 	u8 prescale_max;
 	u8 prescale;
 	int scldiv;
+	uint32_t reg_val;
 
 	perclk_rate = clk_get_rate(fsl_lpspi->clk_per);
 	prescale_max = fsl_lpspi->devtype_data->prescale_max ?: 7;
@@ -358,8 +359,16 @@ static int fsl_lpspi_set_bitrate(struct fsl_lpspi_data *fsl_lpspi)
 	if (scldiv < 0 || scldiv >= 256)
 		return -EINVAL;
 
-	writel(scldiv | (scldiv << 8) | ((scldiv >> 1) << 16),
-					fsl_lpspi->base + IMX7ULP_CCR);
+	reg_val = readl(fsl_lpspi->base + IMX7ULP_TCR);
+	reg_val &= ~GENMASK(29,27);
+	reg_val = (prescale & GENMASK(29,27)) << 27;
+	writel(reg_val, fsl_lpspi->base + IMX7ULP_TCR);
+
+	reg_val = scldiv; 		//SCKSET & SCKHLD
+	reg_val |= scldiv << 8;		//PCSPCS & SCKSCK
+	reg_val |= scldiv << 16;	//PCSSCK
+	reg_val |= scldiv << 24;	//SCKPCS
+	writel(reg_val, fsl_lpspi->base + IMX7ULP_CCR);
 
 	fsl_lpspi->config.effective_speed_hz = perclk_rate / (scldiv + 2) *
 					       (1 << prescale);
