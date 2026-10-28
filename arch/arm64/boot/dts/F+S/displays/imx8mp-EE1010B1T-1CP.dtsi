@@ -95,6 +95,7 @@
 
 &IMX8MP_TOUCH_I2C {
 	clock-frequency = <400000>;
+	status = "okay";
 	gpio_adp: pca9634@61 {
 			compatible = "fus,pca9634";
 			reg = <0x61>;

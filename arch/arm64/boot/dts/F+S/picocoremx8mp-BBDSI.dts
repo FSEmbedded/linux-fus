@@ -25,7 +25,7 @@
 /* Add entry configuration for marvell wlan, bluetooth driver.
  * The entry is for NXP driver not needed.
  */
-#define CONFIG_PICOCOREMX8MP_WLAN_MARVELL_DRV
+//#define CONFIG_PICOCOREMX8MP_WLAN_MARVELL_DRV
 
 /* USB */
 #define CONFIG_PICOCOREMX8MP_USB_OTG
@@ -104,7 +104,7 @@
 #define CONFIG_PICOCOREMX8MP_SD_B
 
 /* HDMI over BBDSI needs a special adapter, usually not used */
-#define CONFIG_PICOCOREMX8MP_HDMI
+//#define CONFIG_PICOCOREMX8MP_HDMI
 
 /* HIFI4 DSP */
 //#define CONFIG_PICOCOREMX8MP_DSP
@@ -279,7 +279,6 @@
 &fs_pcie { status = "okay"; };
 &pcie_phy { status = "okay"; };
 #endif /* CONFIG_PICOCOREMX8MP_PCIE */
-
 
 /* PWM */
 #ifdef CONFIG_PICOCOREMX8MP_PWM_A
@@ -555,12 +554,12 @@
 &hdmi {
 	pinctrl-names = "default";
 	pinctrl-0 = <
-		     &pinctrl_hdmi_i2c
+		&pinctrl_hdmi_i2c
 #ifdef CONFIG_PICOCOREMX8MP_HDMI_HPD
-		     &pinctrl_hdmi_hdp
+		&pinctrl_hdmi_hdp
 #endif
 #ifdef CONFIG_PICOCOREMX8MP_HDMI_CEC
-		     &pinctrl_hdmi_cec
+		&pinctrl_hdmi_cec
 #endif
 	>;
 	status = "okay";

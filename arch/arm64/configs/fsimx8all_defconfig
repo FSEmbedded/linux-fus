@@ -1,10 +1,3 @@
-# Auto-generated from 1 Device Tree file(s):
-# - arch/arm64/boot/dts/F+S/.picocoremx8mp-BBDSI.dtb.dts.tmp
-# Kernel root: .
-# Compatible strings found (unique): 141
-# CONFIG symbols resolved: 155
-
-
 CONFIG_CROSS_COMPILE="arm-linux-"
 CONFIG_LOCALVERSION="-F+S"
 # CONFIG_LOCALVERSION_AUTO is not set
@@ -377,6 +370,9 @@ CONFIG_LEDS_PCA963X_FUS=y
 
 CONFIG_GPIO_PCA953X=y
 CONFIG_GPIO_PCA953X_IRQ=y
+
+CONFIG_IIO=y
+CONFIG_TI_ADS1015=y
 
 CONFIG_EXT2_FS=y
 CONFIG_EXT3_FS=y

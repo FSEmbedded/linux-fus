@@ -54,7 +54,7 @@
 /* Add entry configuration for marvell wlan, bluetooth driver.
  * The entry is for NXP driver not needed.
  */
-#define CONFIG_EFUSMX8MP_WLAN_MARVELL_DRV
+//#define CONFIG_EFUSMX8MP_WLAN_MARVELL_DRV
 
 /* SD_B or QSPI_NAND (default) */
 #define CONFIG_EFUSMX8MP_SD_B
@@ -161,7 +161,9 @@
 	aliases {
 		sound-sgtl5000 = &sound_sgtl5000;
 		sgtl5000 = &sgtl5000;
+#ifdef CONFIG_EFUSMX8MP_WLAN_MARVELL_DRV
 		wlan = &mwifiex;
+#endif
 	};
 };
 
@@ -373,21 +375,25 @@
 		     &pinctrl_fs_sdio_a_wp &pinctrl_fs_sdio_a_rst>;
 #endif
 	vqmmc-supply = <&reg_vref_1v8>;
-
-	status = "okay";
-
 	cd-gpios = <&gpio2 12 GPIO_ACTIVE_LOW>;
+	status = "okay";
 };
 #endif /* CONFIG_EFUSMX8MP_SD_A */
 
 #ifdef CONFIG_EFUSMX8MP_WLAN
-&fs_sdio_a_pwrseq {
+&reg_wlan_pdn {
 	status = "okay";
 };
 
 &fs_sdio_a {
+	pinctrl-names = "default", "state_100mhz", "state_200mhz";
+
+	pinctrl-0 = <&pinctrl_fs_sdio_a>;
+	pinctrl-1 = <&pinctrl_fs_sdio_a_100mhz>;
+	pinctrl-2 = <&pinctrl_fs_sdio_a_200mhz>;
+	vmmc-supply = <&reg_wlan_pdn>;
 	vqmmc-supply = <&reg_vref_1v8>;
-	mmc-pwrseq = <&fs_sdio_a_pwrseq>;
+
 	pm-ignore-notify;
 	keep-power-in-suspend;
 	non-removable;
@@ -401,9 +407,9 @@
 		compatible = "marvell,sd8997";
 		reg = <1>;
 	};
-#endif
-};
 #endif /* CONFIG_EFUSMX8MP_WLAN_MARVELL_DRV */
+};
+#endif /* CONFIG_EFUSMX8MP_WLAN */
 
 
 #ifdef CONFIG_EFUSMX8MP_SD_B

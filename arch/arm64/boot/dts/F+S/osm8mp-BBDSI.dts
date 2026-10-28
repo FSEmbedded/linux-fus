@@ -22,6 +22,10 @@
 /* MIPI DSI */
 //#define CONFIG_OSM8MP_MIPI_DSI
 
+#define CONFIG_OSM8MP_GPU
+#define CONFIG_OSM8MP_VPU
+#define CONFIG_OSM8MP_ML
+
 /* CAN */
 #define CONFIG_OSM8MP_CAN_A
 //#define CONFIG_OSM8MP_CAN_B
@@ -66,7 +70,7 @@
 #define CONFIG_OSM8MP_UART_C
 
 /* FSPI (Single/Dual/Quad) -> Uncommented because of SPI-GPIO */
-//#define CONFIG_OSM8MP_SPI_A
+#define CONFIG_OSM8MP_SPI_A
 #define CONFIG_OSM8MP_SPI_B
 
 /* Audio */
@@ -324,9 +328,9 @@
 #ifdef CONFIG_OSM8MP_SPI_A
 / {
 	/* osm_spi_a overwritten by SPI bitbanging driver */
-	/delete-node/ &osm_spi_a;
+	/delete-node/ osm_spi_a;
 	/* SPI bitbanging driver */
-	osm_spi_a: spi {
+	osm_spi_gpio: spi {
 		compatible = "spi-gpio";
 		#address-cells = <0x1>;
 		#size-cells = <0x0>;
@@ -728,14 +732,6 @@ pinctrl-0 =<
 };
 #endif /* SUPPORT_M7 */
 
-&iomuxc {
-	pinctrl_touch_int: touchintgrp {
-		fsl,pins = <
-			MX8MP_IOMUXC_GPIO1_IO01__GPIO1_IO01	0x00084
-		>;
-	};
-};
-
 /*
  * MK 2025-09-18:
  * The drive-strength for SDIO_A must be increased to compensate
@@ -761,12 +757,6 @@ pinctrl-0 =<
 #ifndef IMX8MP_TOUCH_INTERRUPT_PINCTRL
 		/* 0 */ MX8MP_IOMUXC_GPIO1_IO05__GPIO1_IO05	0x00004
 		/* 3 */ MX8MP_IOMUXC_GPIO1_IO01__GPIO1_IO01	0x00004
-#else
-#if CONFIG_ADP_OSM_BOARD_REVISION < 130
-		/* 0 */ MX8MP_IOMUXC_GPIO1_IO05__GPIO1_IO05	0x00004
-#else
-		/* 3 */ MX8MP_IOMUXC_GPIO1_IO01__GPIO1_IO01	0x00004
-#endif
 #endif
 		/* 1 */ MX8MP_IOMUXC_GPIO1_IO06__GPIO1_IO06	0x00004
 		/* 2 */ MX8MP_IOMUXC_GPIO1_IO07__GPIO1_IO07	0x00004

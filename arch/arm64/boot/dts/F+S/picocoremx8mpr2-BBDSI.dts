@@ -25,7 +25,7 @@
 /* Add entry configuration for marvell wlan, bluetooth driver.
  * The entry is for NXP driver not needed.
  */
-#define CONFIG_PICOCOREMX8MP_WLAN_MARVELL_DRV
+//#define CONFIG_PICOCOREMX8MP_WLAN_MARVELL_DRV
 
 /* USB */
 #define CONFIG_PICOCOREMX8MP_USB_OTG
@@ -352,7 +352,6 @@
 #ifdef CONFIG_PICOCOREMX8MP_WLAN_MARVELL_DRV
 	#address-cells = <1>;
 	#size-cells = <0>;
-
 	mwifiex: wifi@1 {
 		compatible = "marvell,sd8997";
 		reg = <1>;
@@ -410,12 +409,13 @@
 };
 #endif /* CONFIG_PICOCOREMX8MP_SPI_C */
 
-
 /* USB */
 #ifdef CONFIG_PICOCOREMX8MP_USB_HOST
 /* USB1 */
 &usb3_phy0 { status = "okay"; };
+
 &usb3_0 { status = "okay"; };
+
 &fs_usb_host {
 	dr_mode = "host";
 	status = "okay";
@@ -438,6 +438,7 @@
 		};
 	};
 };
+
 &reg_usb2_otg_vbus { status = "okay"; };
 
 &fs_i2c_d {
@@ -488,7 +489,9 @@
 	vbus-power-supply = <&ptn5110>;
 	status = "okay";
 };
+
 &usb3_1 { status = "okay"; };
+
 &fs_usb_otg {
 	dr_mode = "otg";
 	usb-role-switch;
@@ -562,6 +565,7 @@
 	status = "okay";
 };
 &hdmiphy { status = "okay"; };
+
 &lcdif3 {
 	thres-low  = <1 2>;             /* (FIFO * 1 / 2) */
 	thres-high = <3 4>;             /* (FIFO * 3 / 4) */

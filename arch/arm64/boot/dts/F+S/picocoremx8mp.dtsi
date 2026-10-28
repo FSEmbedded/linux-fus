@@ -17,6 +17,10 @@
 	board_name = "picocoremx8mp";
 };
 
+&reg_wlan_pdn {
+	enable-active-high;
+};
+
 &ethphy0 {
 	compatible = "ethernet-phy-ieee802.3-c22";
 	reg = <4>;
@@ -27,7 +31,6 @@
 	interrupts = <4 IRQ_TYPE_LEVEL_LOW>;
 	eee-broken-1000t;
 };
-
 
 &ethphy1 {
 	compatible = "ethernet-phy-ieee802.3-c22";

@@ -29,6 +29,15 @@
 
 
 #ifdef IMX8MP_TOUCH_INTERRUPT_PINCTRL
+
+&iomuxc {
+	pinctrl_touch_int: touchintgrp {
+		fsl,pins = <
+			MX8MP_IOMUXC_GPIO1_IO01__GPIO1_IO01	0x00084
+		>;
+	};
+};
+
 &touch {
 	pinctrl-names = "default";
 	pinctrl-0 = <&pinctrl_touch_int>;

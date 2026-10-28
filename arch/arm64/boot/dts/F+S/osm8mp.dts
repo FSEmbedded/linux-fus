@@ -24,6 +24,7 @@
 &i2c_int { status = "okay"; };
 
 &pmic { status = "okay"; };
+&rtc85263 { status = "okay"; };
 
 &sdma2 { status = "okay"; };
 

@@ -205,7 +205,6 @@ fs_usb_host: &usb_dwc3_0 {};
 		regulator-max-microvolt = <3300000>;
 		gpio = <&gpio4 18 GPIO_ACTIVE_LOW>;
 		off-on-delay-us = <1000>;
-		enable-active-high;
 		status = "disabled";
 	};
 

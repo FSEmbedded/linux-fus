@@ -165,11 +165,16 @@ fs_usb_host: &usb_dwc3_0 {};
 		status = "disabled";
 	};
 
-	fs_sdio_a_pwrseq: fs_sdio_a_pwrseq {
-		compatible = "mmc-pwrseq-simple";
+	reg_wlan_pdn: regulator-usdhc2-wlan {
+		compatible = "regulator-fixed";
+		regulator-name = "WLAN_RESET";
 		pinctrl-names = "default";
 		pinctrl-0 = <&pinctrl_fs_wlan_rst>;
-		reset-gpios = <&gpio1 3 GPIO_ACTIVE_LOW>;
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		gpio = <&gpio1 3 GPIO_ACTIVE_HIGH>;
+		off-on-delay-us = <1000>;
+		enable-active-high;
 		status = "disabled";
 	};
 
