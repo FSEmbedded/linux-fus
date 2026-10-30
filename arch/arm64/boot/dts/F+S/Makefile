@@ -106,5 +106,8 @@ dtb-$(CONFIG_ARCH_MXC) += \
 dtb-$(CONFIG_ARCH_MXC) += \
 			  fssm95s.dtb \
 			  fssm95s-BT070L1060CS0I1AD-A.dtb \
-			  picocoremx95.dtb
+			  picocoremx95.dtb \
+			  picocoremx95-EE1010B1T-1CP.dtb \
+			  picocoremx95-BT070L1060CS0I1AD-A.dtb \
+			  picocoremx95-BT070L1060CS0I1AD-A_RPICAM.dtb \
 
