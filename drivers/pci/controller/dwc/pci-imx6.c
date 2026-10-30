@@ -180,10 +180,10 @@ struct imx_lut_data {
 struct imx_pcie {
 	struct dw_pcie		*pci;
 	struct gpio_desc	*reset_gpiod;
+	bool			enable_ext_refclk;
 	struct clk_bulk_data	*clks;
 	int			host_wake_irq;
 	int			num_clks;
-	bool			enable_ext_refclk;
 	bool			pll_locked;
 	bool			supports_clkreq;
 	struct regmap		*iomuxc_gpr;
@@ -316,7 +316,6 @@ static void imx95_pcie_phy_write(struct imx_pcie *imx_pcie, int addr, u16 data)
 			   IMX95_PCIE_PHY_REG_ADDR_MASK, addr);
 	regmap_write(imx_pcie->iomuxc_gpr, IMX95_PCIE_PHY_REG_DATA, data);
 }
-
 static int imx95_pcie_init_phy(struct imx_pcie *imx_pcie)
 {
 	/*
@@ -1886,7 +1885,6 @@ static int imx_pcie_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct dw_pcie *pci;
 	struct imx_pcie *imx_pcie;
-	struct device_node *np;
 	struct device_node *node = dev->of_node;
 	struct gpio_desc *host_wake_gpio;
 	int i, ret, domain;
@@ -1914,7 +1912,8 @@ static int imx_pcie_probe(struct platform_device *pdev)
 		pci->pp.ops = &imx_pcie_host_dw_pme_ops;
 
 	/* Find the PHY if one is defined, only imx7d uses it */
-	np = of_parse_phandle(node, "fsl,imx7d-pcie-phy", 0);
+	struct device_node *np __free(device_node) =
+		of_parse_phandle(node, "fsl,imx7d-pcie-phy", 0);
 	if (np) {
 		struct resource res;
 
