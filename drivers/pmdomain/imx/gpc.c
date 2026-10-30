@@ -39,7 +39,6 @@
 #define GPC_CLK_MAX		7
 
 #define PGC_DOMAIN_FLAG_NO_PD		BIT(0)
-#define PGC_DOMAIN_FLAG_NO_PU		BIT(1)
 
 #define GPC_PGC_DOMAIN_ARM	0
 #define GPC_PGC_DOMAIN_PU	1
@@ -69,8 +68,6 @@ static int imx6_pm_domain_power_off(struct generic_pm_domain *genpd)
 	int iso, iso2sw;
 	u32 val;
 
-	if (genpd->flags & PGC_DOMAIN_FLAG_NO_PU)
-		return -EBUSY;
 	/* Read ISO and ISO2SW power down delays */
 	regmap_read(pd->regmap, pd->reg_offs + GPC_PGC_PDNSCR_OFFS, &val);
 	iso = val & 0x3f;
@@ -99,8 +96,6 @@ static int imx6_pm_domain_power_on(struct generic_pm_domain *genpd)
 	int i, ret;
 	u32 val, req;
 
-	if (genpd->flags & PGC_DOMAIN_FLAG_NO_PU)
-		return -EBUSY;
 	if (pd->supply) {
 		ret = regulator_enable(pd->supply);
 		if (ret) {
@@ -433,10 +428,7 @@ static int imx_gpc_probe(struct platform_device *pdev)
 		= of_get_child_by_name(pdev->dev.of_node, "pgc");
 	struct regmap *regmap;
 	void __iomem *base;
-	bool no_gpu;
 	int ret;
-
-	no_gpu = of_property_read_bool(pdev->dev.of_node, "no-gpu");
 
 	/* bail out if DT too old and doesn't provide the necessary info */
 	if (!of_property_present(pdev->dev.of_node, "#power-domain-cells") &&
@@ -475,10 +467,6 @@ static int imx_gpc_probe(struct platform_device *pdev)
 		imx_gpc_domains[GPC_PGC_DOMAIN_DISPLAY].base.flags |=
 				GENPD_FLAG_ALWAYS_ON;
 
-	/* Disable PU power up in normal operation if GPU is not present */
-	if (no_gpu)
-		imx_gpc_domains[GPC_PGC_DOMAIN_PU].base.flags |=
-				PGC_DOMAIN_FLAG_NO_PU;
 	if (!pgc_node) {
 		ret = imx_gpc_old_dt_init(&pdev->dev, regmap,
 					  of_id_data->num_domains);
@@ -523,8 +511,7 @@ static int imx_gpc_probe(struct platform_device *pdev)
 			domain->ipg_rate_mhz = ipg_rate_mhz;
 
 			pd_pdev->dev.parent = &pdev->dev;
-			pd_pdev->dev.of_node = np;
-			pd_pdev->dev.dma_mask = &pd_pdev->dev.coherent_dma_mask;
+			pd_pdev->dev.of_node = of_node_get(np);
 			pd_pdev->dev.fwnode = of_fwnode_handle(np);
 
 			ret = platform_device_add(pd_pdev);
@@ -572,6 +559,7 @@ static void imx_gpc_remove(struct platform_device *pdev)
 			return;
 		}
 	}
+
 	of_node_put(pgc_node);
 }
 
