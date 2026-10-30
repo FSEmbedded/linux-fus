@@ -220,6 +220,17 @@ fs_disp_pwm: &tpm3 {};
 			vin-supply = <&reg_1v8>;
  			regulator-always-on;
 		};
+
+		reg_disp_vdd: disp_vdd_en {
+			compatible = "regulator-fixed";
+			regulator-name = "3V3";
+			regulator-min-microvolt = <3300000>;
+			regulator-max-microvolt = <3300000>;
+			vin-supply = <&reg_3v3>;
+			gpio = <&gpio2 21 GPIO_ACTIVE_HIGH>;
+			enable-active-high;
+			status = "disabled";
+		};
 	};
 
 	mali_pma: protected-memory-allocator {
@@ -480,8 +491,8 @@ fs_disp_pwm: &tpm3 {};
 &fs_spi_a {
 	pinctrl-0 = <&pinctrl_lpspi6>;
 	pinctrl-names = "default";
-	// cs-gpios = <&gpio2 0 GPIO_ACTIVE_LOW>;
-	// num-cs = <1>;
+	cs-gpios = <&gpio2 0 GPIO_ACTIVE_LOW>;
+	num-cs = <1>;
 	status = "disabled";
 };
 
@@ -564,11 +575,13 @@ fs_disp_pwm: &tpm3 {};
 &fs_pwm {
 	pinctrl-0 = <&pinctrl_tpm6>;
 	pinctrl-names = "default";
+	status = "disabled";
 };
 
 &fs_disp_pwm {
 	pinctrl-0 = <&pinctrl_tpm3>;
 	pinctrl-names = "default";
+	status = "disabled";
 };
 
 /* ==== GPIOs ==== */
@@ -922,8 +935,8 @@ fs_disp_pwm: &tpm3 {};
 
 	pinctrl_lpspi6: lpspi6grp {
 		fsl,pins = <
-			IMX95_PAD_GPIO_IO00__LPSPI6_PCS0	0x31e
-			// IMX95_PAD_GPIO_IO00__GPIO2_IO_BIT0	0x31e
+			// IMX95_PAD_GPIO_IO00__LPSPI6_PCS0	0x31e
+			IMX95_PAD_GPIO_IO00__GPIO2_IO_BIT0	0x31e
 			IMX95_PAD_GPIO_IO01__LPSPI6_SIN		0x31e
 			IMX95_PAD_GPIO_IO02__LPSPI6_SOUT	0x31e
 			IMX95_PAD_GPIO_IO03__LPSPI6_SCK		0x31e

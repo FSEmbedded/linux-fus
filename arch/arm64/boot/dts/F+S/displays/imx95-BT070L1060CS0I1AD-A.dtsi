@@ -66,21 +66,22 @@
 	status = "okay";
 };
 
+&dpu {
+	status= "okay";
+};
+
 &ldb {
 	#address-cells = <1>;
 	#size-cells = <0>;
 	assigned-clocks = <&scmi_clk IMX95_CLK_LDBPLL_VCO>,
 			  <&scmi_clk IMX95_CLK_LDBPLL>;
 	assigned-clock-rates = <3040800000>, <506800000>;
-	// assigned-clock-parents = <0>, <&scmi_clk IMX95_CLK_LDBPLL_VCO>;
 	status = "okay";
 
 	channel@0 {
 		#address-cells = <1>;
 		#size-cells = <0>;
 		reg = <0>;
-		// fsl,data-mapping = "spwg";
-		// fsl,data-width = <24>;
 		status = "okay";
 
 		port@1 {
@@ -118,8 +119,7 @@
 		reg = <0x41>;
 		interrupt-parent = <&IMX95_TOUCH_INTERRUPT_GPIO_BANK>;
 		interrupts = <IMX95_TOUCH_INTERRUPT_GPIO_NUM IRQ_TYPE_LEVEL_LOW>;
-		irq-gpios = <&IMX95_TOUCH_INTERRUPT_GPIO_BANK IMX95_TOUCH_INTERRUPT_GPIO_NUM GPIO_ACTIVE_HIGH>;
-		reset-gpios = <&gpio_adp 5 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&gpio_adp 5 GPIO_ACTIVE_LOW>;
 	};
 };
 
@@ -189,3 +189,4 @@
 		};
 	};
 };
+

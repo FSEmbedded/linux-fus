@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (C) 2026 F&S Elektronik Systeme GmbH
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+ */
+
+#include "picocoremx95.dts"
+IMX95_TOUCH_INTERRUPT_GPIO_BANK: &gpio2 {};
+#define IMX95_TOUCH_INTERRUPT_GPIO_NUM 15
+
+IMX95_LVDS_I2C: &fs_i2c_b {};
+IMX95_TOUCH_I2C: &fs_i2c_b {};
+
+reg_vlcd: &reg_disp_vdd {
+        status = "okay";
+};
+
+#include "displays/imx95-BT070L1060CS0I1AD-A.dtsi"

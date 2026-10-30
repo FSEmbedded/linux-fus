@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (C) 2026 F&S Elektronik Systeme GmbH
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+ */
+
+#include "picocoremx95-BT070L1060CS0I1AD-A.dts"
+
+CSI_I2C: &fs_i2c_b {};
+CSI_RST_IO_BANK: &gpio2 {};
+#define CSI_RST_IO_NUM 16
+
+#include "cameras/imx95-rpi-cam-mipi.dtsi"
+

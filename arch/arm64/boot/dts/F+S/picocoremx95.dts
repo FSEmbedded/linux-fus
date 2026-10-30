@@ -50,9 +50,15 @@
 	status = "okay";
 };
 
-/* reserved for Cortex-M33 */
+/* NOTE: 
+ * also used in SM-DBG!
+ *
+ * IF MONITOR_MODE is set to 1 or 2, then disable fs_uart_d
+ * and use following cmdline during boot:
+ * clk_ignore_unused
+ */
 &fs_uart_d {
-	status = "disabled";
+	status = "okay";
 };
 
 /* ==== I2C ==== */
@@ -126,10 +132,24 @@
 /* ==== SPI ==== */
 &fs_spi_a {
 	status = "okay";
+
+	spidev@0 {
+		compatible = "linux,spidev";
+		spi-max-frequency = <20000000>;
+		reg = <0>;
+		status = "okay";
+	};
 };
 
 &fs_spi_b {
 	status = "okay";
+
+	spidev@0 {
+		compatible = "linux,spidev";
+		spi-max-frequency = <20000000>;
+		reg = <0>;
+		status = "okay";
+	};
 };
 
 /* ==== SDIO ==== */
@@ -167,6 +187,15 @@
 	status = "okay";
 };
 
+/* ==== PWM ====*/
+&fs_pwm {
+	status = "okay";
+};
+
+&fs_disp_pwm {
+	status = "okay";
+};
+
 /* ==== MISC ====*/
 &neoisp0 {
 	status = "disabled";
@@ -177,7 +206,7 @@
 };
 
 &adc1 {
-	status = "disabled";
+	status = "okay";
 };
 
 &pcie0 {
