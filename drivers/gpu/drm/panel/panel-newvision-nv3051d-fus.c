@@ -11,7 +11,7 @@
 #include <linux/media-bus-format.h>
 #include <linux/mod_devicetable.h>
 #include <linux/module.h>
-#include <linux/of_device.h>
+#include <linux/of.h>
 #include <linux/regulator/consumer.h>
 
 #include <video/display_timing.h>
@@ -49,10 +49,6 @@ struct nv3051d_panel_desc {
 	unsigned long mode_flags;
 	enum mipi_dsi_pixel_format format;
 	int (*init_sequence)(struct nv3051d *ctx);
-};
-
-static const u32 nv3051d_bus_formats[] = {
-	MEDIA_BUS_FMT_RGB888_1X24,
 };
 
 static inline struct nv3051d *panel_to_nv3051d(struct drm_panel *panel)
@@ -576,17 +572,9 @@ static int nv3051d_probe(struct mipi_dsi_device *dsi)
 static void nv3051d_shutdown(struct mipi_dsi_device *dsi)
 {
 	struct nv3051d *ctx = mipi_dsi_get_drvdata(dsi);
-	int ret;
 
-	ret = drm_panel_unprepare(&ctx->panel);
-	if (ret < 0)
-		DRM_DEV_ERROR(&dsi->dev, "Failed to unprepare panel: %d\n",
-			      ret);
-
-	ret = drm_panel_disable(&ctx->panel);
-	if (ret < 0)
-		DRM_DEV_ERROR(&dsi->dev, "Failed to disable panel: %d\n",
-			      ret);
+	drm_panel_unprepare(&ctx->panel);
+	drm_panel_disable(&ctx->panel);
 }
 
 static void nv3051d_remove(struct mipi_dsi_device *dsi)
