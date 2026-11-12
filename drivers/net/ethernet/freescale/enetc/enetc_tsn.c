@@ -1500,7 +1500,7 @@ static int enetc_set_cbs(struct net_device *ndev, u8 tc, u8 bw)
 					"TC%d has been disabled first\n", i);
 				return -EINVAL;
 			}
-			memset(&tc_cfg[tc], 0, sizeof(*tc_cfg));
+			tc_cfg[tc] = (struct enetc_cbs_tc_cfg){0};
 			tc_cfg[tc].enable = false;
 			enetc_port_wr(&si->hw, ENETC_PTCCBSR1(tc), 0);
 			enetc_port_wr(&si->hw, ENETC_PTCCBSR0(tc), 0);
